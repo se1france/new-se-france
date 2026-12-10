@@ -3,7 +3,7 @@ const LIENS = {
   scriptInscription: "https://script.google.com/macros/s/AKfycbwHO4zunpMpJJopfbxc9B3zyOgb96PBbt3g0KTvc6mWgm5wJS0W1Mn93t1DzhAzpVfMng/exec",
 
   // Adresse du tableau de bord (Espace responsables)
-  scriptTableau: "https://script.google.com/a/macros/spiritembassyfrance.fr/s/AKfycbyRMRiDVwrjoVZwBKjaNfYwI9cj2YLJgVvcW1n2voUdpVYMw6UF7cSLD9iV4Yyc9f7z0w/exec",
+  scriptTableau: "https://script.google.com/a/macros/spiritembassyfrance.fr/s/AKfycbyR39ly4jXNs5Dr4meRVvK90LKW_K3byGKo3DtJr5ol2kQYiw0ebCSWKbTdq1VVw9kOMw/exec",
 
   instagram: "https://www.instagram.com/spiritembassyparisofficial",
   egliseMere: "https://www.goodnewsworld.com/",
