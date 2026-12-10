@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Événements et contact · Spirit Embassy France</title>
+  <meta name="description" content="Prochains événements, adresse et contact de Spirit Embassy France à Sarcelles.">
+  <link rel="icon" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <meta name="theme-color" content="#0B1530">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Spirit Embassy France">
+  <meta property="og:title" content="Événements et contact · Spirit Embassy France">
+  <meta property="og:description" content="Prochains événements, adresse et contact.">
+  <meta property="og:image" content="https://se1france.github.io/new-se-france/logo.png">
+  <meta property="og:url" content="https://se1france.github.io/new-se-france/contact.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script src="liens.js"></script>
+</head>
+<body>
+  <div class="liseret"></div>
+  <header><nav>
+    <a href="index.html" class="logo" data-c="nom"></a>
+    <div class="liens"><a href="index.html">Accueil</a><a href="index.html#cultes">Cultes</a><a href="zoom.html">Zoom</a></div>
+  </nav></header>
+
+  <main class="zoom-liste">
+    <h1 style="font-size:44px;text-align:center">Prochains événements</h1>
+    <div id="evts"></div>
+
+    <h2 class="zoom-titre">Nous trouver</h2>
+    <div class="zoom-carte">
+      <p id="adr"></p>
+      <div class="zoom-actions">
+        <a class="bouton" id="apple" target="_blank" rel="noopener">Ouvrir dans Plans (iPhone)</a>
+        <a class="bouton bouton-vide" id="google" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+      </div>
+    </div>
+
+    <h2 class="zoom-titre">Nous contacter</h2>
+    <div class="zoom-carte">
+      <div class="zoom-actions">
+        <a class="bouton" id="mail">Écrire un e-mail</a>
+        <a class="bouton bouton-vide" id="insta" target="_blank" rel="noopener"></a>
+      </div>
+    </div>
+  </main>
+
+  <footer><p class="titre" data-c="devise"></p><p data-c="adresse"></p></footer>
+  <div class="liseret"></div>
+
+<script>
+const en = localStorage.getItem("lang") === "en";
+const compact = s => s.replace(/[-:]/g, "") + "00";
+
+function icsLink(e, titre) {
+  const lieu = (e.lieu || CONFIG.adresse).replace(/([,;\\])/g, "\\$1");
+  const t = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Spirit Embassy France//FR", "BEGIN:VEVENT",
+    "UID:" + compact(e.debut) + "@spiritembassyfrance.fr",
+    "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z",
+    "DTSTART;TZID=Europe/Paris:" + compact(e.debut),
+    "DTEND;TZID=Europe/Paris:" + compact(e.fin || e.debut),
+    "SUMMARY:" + titre.replace(/([,;\\])/g, "\\$1"),
+    "LOCATION:" + lieu,
+    "END:VEVENT", "END:VCALENDAR"
+  ].join("\r\n");
+  return "data:text/calendar;charset=utf-8," + encodeURIComponent(t);
+}
+
+function googleLink(e, titre) {
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(titre) +
+    "&dates=" + compact(e.debut) + "/" + compact(e.fin || e.debut) +
+    "&ctz=Europe/Paris&location=" + encodeURIComponent(e.lieu || CONFIG.adresse);
+}
+
+const maintenant = new Date();
+const futurs = (CONFIG.evenements || [])
+  .filter(e => new Date(e.fin || e.debut) >= maintenant)
+  .sort((a, b) => a.debut.localeCompare(b.debut));
+
+const box = document.getElementById("evts");
+if (!futurs.length) {
+  box.innerHTML = '<p class="aucune" style="text-align:center">Aucun événement programmé pour le moment.</p>';
+}
+futurs.forEach(e => {
+  const titre = en ? (e.en || e.fr) : e.fr;
+  const d = new Date(e.debut).toLocaleString(en ? "en-GB" : "fr-FR",
+    { weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  const div = document.createElement("div");
+  div.className = "evt";
+  div.innerHTML = '<h3></h3><p class="quand"></p><p class="lieu"></p><div class="actions">' +
+    '<a class="bouton" download="evenement.ics">Calendrier (iPhone / Apple)</a>' +
+    '<a class="bouton bouton-vide" target="_blank" rel="noopener">Google Agenda</a></div>';
+  div.querySelector("h3").textContent = titre;
+  div.querySelector(".quand").textContent = d;
+  div.querySelector(".lieu").textContent = e.lieu || CONFIG.adresse;
+  const a = div.querySelectorAll("a");
+  a[0].href = icsLink(e, titre);
+  a[1].href = googleLink(e, titre);
+  box.appendChild(div);
+});
+
+const q = encodeURIComponent(CONFIG.adresse);
+document.getElementById("adr").textContent = CONFIG.adresse;
+document.getElementById("apple").href = "https://maps.apple.com/?q=" + q;
+document.getElementById("google").href = "https://www.google.com/maps/search/?api=1&query=" + q;
+document.getElementById("mail").href = "mailto:" + CONFIG.email;
+const ig = document.getElementById("insta");
+ig.href = CONFIG.instagram;
+ig.textContent = "Instagram " + CONFIG.instagramNom;
+</script>
+<script src="site.js"></script>
+</body>
+</html>

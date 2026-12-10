@@ -4,6 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Donner · Spirit Embassy France</title>
+  <meta name="description" content="Soutenez l'œuvre de Dieu à Spirit Embassy France : offrandes, dîme, social et partenariat mensuel. Paiement sécurisé par PayPal.">
+  <link rel="icon" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <meta name="theme-color" content="#0B1530">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Spirit Embassy France">
+  <meta property="og:title" content="Donner · Spirit Embassy France">
+  <meta property="og:description" content="Merci de soutenir l'œuvre de Dieu à Spirit Embassy France.">
+  <meta property="og:image" content="https://se1france.github.io/new-se-france/logo.png">
+  <meta property="og:url" content="https://se1france.github.io/new-se-france/don.html">
+  <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="style.css">
   <script src="config.js"></script>
   <script src="liens.js"></script>
@@ -40,8 +51,9 @@ const types = [
 document.getElementById("dons").innerHTML = types.map(([t, d]) => `
   <div class="don-carte ${t === "Devenir partenaire" ? "partenaire" : ""}">
     <h2>${t}</h2><p>${d}</p>
-    <a class="bouton" href="${LIENS.paypal}" target="_blank" rel="noopener">Donner</a>
+    <a class="bouton" href="${LIENS.paypal}" target="_blank" rel="noopener" aria-label="Donner : ${t} (s'ouvre dans un nouvel onglet)">Donner</a>
   </div>`).join("");
 </script>
+<script src="site.js"></script>
 </body>
 </html>

@@ -4,6 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Temps forts · Spirit Embassy France</title>
+  <meta name="description" content="Revivez les moments marquants de Spirit Embassy France : photos des cultes et événements.">
+  <link rel="icon" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <meta name="theme-color" content="#0B1530">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Spirit Embassy France">
+  <meta property="og:title" content="Temps forts · Spirit Embassy France">
+  <meta property="og:description" content="Revivez les moments marquants de notre église.">
+  <meta property="og:image" content="https://se1france.github.io/new-se-france/logo.png">
+  <meta property="og:url" content="https://se1france.github.io/new-se-france/galerie.html">
+  <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="style.css">
   <script src="config.js"></script>
   <script src="liens.js"></script>
@@ -21,13 +32,13 @@
       <h1>Temps forts</h1>
       <p class="sous">Revivez les moments marquants de notre église.</p>
     </section>
-    <div class="carrousel" id="carrousel">
+    <div class="carrousel" id="carrousel" role="region" aria-label="Galerie photos">
       <div class="piste" id="piste"></div>
-      <button class="fleche g" id="prec" aria-label="Précédent">‹</button>
-      <button class="fleche d" id="suiv" aria-label="Suivant">›</button>
+      <button type="button" class="fleche g" id="prec" aria-label="Précédent">‹</button>
+      <button type="button" class="fleche d" id="suiv" aria-label="Suivant">›</button>
       <div class="points" id="points"></div>
     </div>
-    <p class="aucune" id="vide" style="text-align:center"></p>
+    <p class="aucune" id="vide" style="text-align:center" role="status"></p>
   </main>
 
   <footer><p class="titre" data-c="devise"></p><p data-c="adresse"></p></footer>
@@ -37,18 +48,25 @@
 const esc = s => String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"<",">":">",'"':"&quot;","'":"&#39;"}[c]));
 let n = 0, i = 0, minuteur;
 const piste = document.getElementById("piste"), points = document.getElementById("points");
+const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function aller(k) {
   i = (k + n) % n;
   piste.style.transform = "translateX(-" + i * 100 + "%)";
   [...points.children].forEach((p, j) => p.classList.toggle("actif", j === i));
 }
-function demarrer() { clearInterval(minuteur); minuteur = setInterval(() => aller(i + 1), 5000); }
+function demarrer() {
+  clearInterval(minuteur);
+  if (!reduit && n > 1) minuteur = setInterval(() => aller(i + 1), 5000);
+}
 
 fetch(LIENS.scriptGalerie).then(r => r.json()).then(liste => {
   n = liste.length;
-  if (!n) { document.getElementById("carrousel").classList.add("masque");
-            document.getElementById("vide").textContent = "Les photos arrivent bientôt."; return; }
+  if (!n) {
+    document.getElementById("carrousel").classList.add("masque");
+    document.getElementById("vide").textContent = "Les photos arrivent bientôt.";
+    return;
+  }
   piste.innerHTML = liste.map(p => `
     <div class="diapo"><img loading="lazy" alt="${esc(p.titre)}"
       src="https://drive.google.com/thumbnail?id=${encodeURIComponent(p.id)}&sz=w1600">
@@ -66,6 +84,10 @@ points.onclick = e => { if (e.target.dataset.j) { aller(+e.target.dataset.j); de
 const car = document.getElementById("carrousel");
 car.onmouseenter = () => clearInterval(minuteur);
 car.onmouseleave = demarrer;
+car.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") { aller(i - 1); demarrer(); }
+  if (e.key === "ArrowRight") { aller(i + 1); demarrer(); }
+});
 let x0 = null;
 car.addEventListener("touchstart", e => x0 = e.touches[0].clientX, { passive: true });
 car.addEventListener("touchend", e => {
@@ -75,5 +97,6 @@ car.addEventListener("touchend", e => {
   x0 = null;
 });
 </script>
+<script src="site.js"></script>
 </body>
 </html>

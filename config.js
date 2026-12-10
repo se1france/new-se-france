@@ -7,9 +7,16 @@ const CONFIG = {
   instagram: "https://www.instagram.com/spiritembassyparisofficial",
   instagramNom: "@spiritembassyparisofficial",
   egliseMere: "https://www.goodnewsworld.com/",
+  email: "media@spiritembassyfrance.fr",
   cultes: [
     { jour: "Mardi", titre: "Culte de milieu de semaine", lieu: "Sur place à Sarcelles et sur Zoom" },
     { jour: "Mercredi", titre: "Culte d'enseignement", lieu: "Sur Zoom" }
+  ],
+  // debut / fin : AAAA-MM-JJTHH:MM (heure de Paris). "en" est optionnel.
+  evenements: [
+    { debut: "2026-12-31T21:00", fin: "2026-12-31T23:59",
+      fr: "Veillée de fin d'année", en: "New Year's Eve vigil",
+      lieu: "43 avenue de la Division Leclerc, 95200 Sarcelles" }
   ]
 };
 

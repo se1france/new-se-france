@@ -4,6 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inscription · Spirit Embassy France</title>
+  <meta name="description" content="Inscrivez-vous pour rejoindre la famille Spirit Embassy France à Sarcelles : membre, baptême, service.">
+  <link rel="icon" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <meta name="theme-color" content="#0B1530">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Spirit Embassy France">
+  <meta property="og:title" content="Inscription · Spirit Embassy France">
+  <meta property="og:description" content="Rejoignez la famille Spirit Embassy France.">
+  <meta property="og:image" content="https://se1france.github.io/new-se-france/logo.png">
+  <meta property="og:url" content="https://se1france.github.io/new-se-france/inscription.html">
+  <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="style.css">
   <script src="config.js"></script>
   <script src="liens.js"></script>
@@ -22,54 +33,54 @@
     <form id="form">
       <fieldset><legend>Identité</legend>
         <div class="ligne">
-          <div><label>Prénom *</label><input name="prenom" required maxlength="60"></div>
-          <div><label>Nom *</label><input name="nom" required maxlength="60"></div>
+          <div><label for="prenom">Prénom *</label><input id="prenom" name="prenom" required maxlength="60" autocomplete="given-name"></div>
+          <div><label for="nom">Nom *</label><input id="nom" name="nom" required maxlength="60" autocomplete="family-name"></div>
         </div>
-        <label>E-mail *</label>
-        <input type="email" name="email" required maxlength="120"
+        <label for="email">E-mail *</label>
+        <input id="email" type="email" name="email" required maxlength="120" autocomplete="email"
           pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}"
           title="Entrez une adresse e-mail valide, par exemple nom@exemple.fr">
-        <label>Téléphone *</label>
+        <label for="telephone">Téléphone *</label>
         <div class="tel">
-          <select name="indicatif">
+          <select name="indicatif" aria-label="Indicatif téléphonique">
             <option>+33</option><option>+32</option><option>+41</option><option>+44</option>
             <option>+1</option><option>+49</option><option>+34</option><option>+39</option>
             <option>+351</option><option>+237</option><option>+243</option><option>+242</option>
             <option>+225</option><option>+221</option><option>+229</option><option>+228</option>
             <option>+234</option><option>+233</option><option>+212</option><option>+213</option>
           </select>
-          <input type="tel" name="telephone" required maxlength="15" inputmode="numeric"
+          <input id="telephone" type="tel" name="telephone" required maxlength="15" inputmode="numeric" autocomplete="tel-national"
             pattern="[0-9 .\-]{6,15}" title="Chiffres uniquement, par exemple 6 12 34 56 78"
             placeholder="6 12 34 56 78">
         </div>
         <div class="ligne">
-          <div><label>Date de naissance</label><input type="date" name="naissance" id="naissance" min="1900-01-01"></div>
-          <div><label>Genre</label>
-            <select name="genre"><option value="">-</option><option>Femme</option><option>Homme</option></select>
+          <div><label for="naissance">Date de naissance</label><input type="date" name="naissance" id="naissance" min="1900-01-01" autocomplete="bday"></div>
+          <div><label for="genre">Genre</label>
+            <select id="genre" name="genre"><option value="">-</option><option>Femme</option><option>Homme</option></select>
           </div>
         </div>
       </fieldset>
 
       <fieldset><legend>Adresse</legend>
-        <label>Adresse *</label><input name="adresse" required maxlength="150">
+        <label for="adresse">Adresse *</label><input id="adresse" name="adresse" required maxlength="150" autocomplete="street-address">
         <div class="ligne">
-          <div><label>Code postal *</label>
-            <input name="cp" required maxlength="10" pattern="[A-Za-z0-9 \-]{3,10}"
+          <div><label for="cp">Code postal *</label>
+            <input id="cp" name="cp" required maxlength="10" pattern="[A-Za-z0-9 \-]{3,10}" autocomplete="postal-code"
               title="Code postal valide, par exemple 95200"></div>
-          <div><label>Ville *</label><input name="ville" required maxlength="80"></div>
+          <div><label for="ville">Ville *</label><input id="ville" name="ville" required maxlength="80" autocomplete="address-level2"></div>
         </div>
-        <label>Pays</label><input name="pays" value="France" maxlength="60">
+        <label for="pays">Pays</label><input id="pays" name="pays" value="France" maxlength="60" autocomplete="country-name">
       </fieldset>
 
       <fieldset><legend>Parcours</legend>
-        <label>Avez-vous déjà été baptisé(e) ? *</label>
+        <label for="baptise">Avez-vous déjà été baptisé(e) ? *</label>
         <select name="baptise" id="baptise" required>
           <option value="">-</option><option>Non</option><option>Oui</option>
         </select>
 
         <div id="bloc-non" class="masque">
-          <label>Souhaitez-vous être baptisé(e) ?</label>
-          <select name="interetBapteme">
+          <label for="interet">Souhaitez-vous être baptisé(e) ?</label>
+          <select id="interet" name="interetBapteme">
             <option>Oui, je souhaite être baptisé(e)</option>
             <option>Je souhaite en savoir plus</option>
             <option selected>Pas pour le moment</option>
@@ -77,15 +88,15 @@
         </div>
 
         <div id="bloc-oui" class="masque">
-          <label>En quelle année avez-vous été baptisé(e) ?</label>
-          <input type="number" name="anneeBapteme" min="1930" max="2100" placeholder="Ex. 2015">
-          <label>Souhaitez-vous être rebaptisé(e) ?</label>
-          <select name="rebapteme"><option>Non</option><option>Oui</option></select>
+          <label for="annee">En quelle année avez-vous été baptisé(e) ?</label>
+          <input id="annee" type="number" name="anneeBapteme" min="1930" max="2100" placeholder="Ex. 2015">
+          <label for="rebapteme">Souhaitez-vous être rebaptisé(e) ?</label>
+          <select id="rebapteme" name="rebapteme"><option>Non</option><option>Oui</option></select>
         </div>
       </fieldset>
 
       <fieldset><legend>Servir l'église</legend>
-        <label>Souhaitez-vous servir dans l'église ? *</label>
+        <label for="servir">Souhaitez-vous servir dans l'église ? *</label>
         <select name="servir" id="servir" required>
           <option value="">-</option>
           <option>Oui, je souhaite servir</option>
@@ -94,8 +105,8 @@
         </select>
 
         <div id="bloc-servir" class="masque">
-          <label>Dans quel domaine souhaitez-vous servir ?</label>
-          <input name="domaine" maxlength="100" placeholder="Ex. : média, louange, accueil, enfants, intercession, logistique...">
+          <label for="domaine">Dans quel domaine souhaitez-vous servir ?</label>
+          <input id="domaine" name="domaine" maxlength="100" placeholder="Ex. : média, louange, accueil, enfants, intercession, logistique...">
           <label>Jours de disponibilité en semaine</label>
           <div class="jours">
             <label><input type="checkbox" name="jours" value="Lundi">Lundi</label>
@@ -110,13 +121,13 @@
       <fieldset><legend>Consentement</legend>
         <div class="coche">
           <input type="checkbox" name="rgpd" id="rgpd" required>
-          <label for="rgpd" style="margin:0">J'accepte que Spirit Embassy France conserve mes données pour me contacter et gérer l'église (RGPD). Elles ne sont jamais publiées ni vendues. Je peux demander leur suppression à <span id="mail-rgpd"></span>. *</label>
+          <label for="rgpd" style="margin:0">J'accepte que Spirit Embassy France conserve mes données pour me contacter et gérer l'église (RGPD). Elles ne sont jamais publiées ni vendues. Je peux demander leur suppression à <span id="mail-rgpd"></span>. Voir la <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a>. *</label>
         </div>
       </fieldset>
 
-      <input class="cache" name="site" tabindex="-1" autocomplete="off">
+      <input class="cache" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="bouton" type="submit">Envoyer mon inscription</button>
-      <p id="message"></p>
+      <p id="message" role="alert" aria-live="polite"></p>
     </form>
 
     <div id="merci" class="merci masque">
@@ -179,19 +190,19 @@ form.addEventListener("submit", async (e) => {
   bouton.disabled = true;
   bouton.textContent = "Envoi en cours… ne fermez pas la page";
   try {
-  const r = await fetch(LIENS.scriptInscription, { method: "POST", body: new URLSearchParams(d) });
-  const j = await r.json();
-  if (!j.ok) throw new Error(j.erreur || "refus");
-  localStorage.setItem("inscrit", "1");
-  form.reset();
-  msg.textContent = "";
-  afficherMerci();
-} catch (err) {
-  bouton.disabled = false;
-  bouton.textContent = "Envoyer mon inscription";
-  msg.style.color = "#EF4135";
-  msg.textContent = "Inscription non enregistrée (" + err.message + "). Réessayez ou écrivez-nous à " + LIENS.email + ".";
-}
+    const r = await fetch(LIENS.scriptInscription, { method: "POST", body: new URLSearchParams(d) });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.erreur || "refus");
+    localStorage.setItem("inscrit", "1");
+    form.reset();
+    msg.textContent = "";
+    afficherMerci();
+  } catch (err) {
+    bouton.disabled = false;
+    bouton.textContent = "Envoyer mon inscription";
+    msg.style.color = "#EF4135";
+    msg.textContent = "Inscription non enregistrée (" + err.message + "). Réessayez ou écrivez-nous à " + LIENS.email + ".";
+  }
 });
 
 document.getElementById("autre").addEventListener("click", (e) => {
@@ -200,5 +211,6 @@ document.getElementById("autre").addEventListener("click", (e) => {
   afficherFormulaire();
 });
 </script>
+<script src="site.js"></script>
 </body>
 </html>
