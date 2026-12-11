@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Événements et contact · Spirit Embassy France</title>
-  <meta name="description" content="Prochains événements, adresse et contact de Spirit Embassy France à Sarcelles.">
+  <meta name="description" content="Prochains événements, adresse et formulaire de contact de Spirit Embassy France à Sarcelles.">
   <link rel="icon" href="logo.png">
   <link rel="apple-touch-icon" href="logo.png">
   <meta name="theme-color" content="#0B1530">
@@ -41,8 +41,22 @@
 
     <h2 class="zoom-titre">Nous contacter</h2>
     <div class="zoom-carte">
+      <form id="cform">
+        <label for="c-nom">Nom *</label>
+        <input id="c-nom" name="nom" required maxlength="80" autocomplete="name">
+        <label for="c-email">E-mail *</label>
+        <input id="c-email" type="email" name="email" required maxlength="120" autocomplete="email">
+        <label for="c-msg">Message *</label>
+        <textarea id="c-msg" name="message" required maxlength="2000" rows="6"></textarea>
+        <div class="coche" style="margin-top:12px">
+          <input type="checkbox" name="rgpd" id="c-rgpd" required>
+          <label for="c-rgpd" style="margin:0">J'accepte que mes informations soient utilisées pour répondre à ma demande. Voir la <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a>. *</label>
+        </div>
+        <input class="cache" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="bouton" type="submit" style="margin-top:16px">Envoyer le message</button>
+        <p id="cmsg" role="alert" aria-live="polite" style="text-align:center;font-weight:600;min-height:1.5em"></p>
+      </form>
       <div class="zoom-actions">
-        <a class="bouton" id="mail">Écrire un e-mail</a>
         <a class="bouton bouton-vide" id="insta" target="_blank" rel="noopener"></a>
       </div>
     </div>
@@ -107,10 +121,32 @@ const q = encodeURIComponent(CONFIG.adresse);
 document.getElementById("adr").textContent = CONFIG.adresse;
 document.getElementById("apple").href = "https://maps.apple.com/?q=" + q;
 document.getElementById("google").href = "https://www.google.com/maps/search/?api=1&query=" + q;
-document.getElementById("mail").href = "mailto:" + CONFIG.email;
 const ig = document.getElementById("insta");
 ig.href = CONFIG.instagram;
 ig.textContent = "Instagram " + CONFIG.instagramNom;
+
+const cf = document.getElementById("cform"), cm = document.getElementById("cmsg");
+cf.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (cf.site.value) return;
+  const b = cf.querySelector("button");
+  if (b.disabled) return;
+  const d = new FormData(cf);
+  d.set("type", "contact");
+  b.disabled = true; b.textContent = "Envoi en cours…";
+  try {
+    const r = await fetch(LIENS.scriptInscription, { method: "POST", body: new URLSearchParams(d) });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.erreur || "refus");
+    cf.reset();
+    cm.style.color = "#7ee0a0";
+    cm.textContent = "✅ Merci ! Votre message a bien été envoyé. Nous vous répondrons bientôt.";
+  } catch (err) {
+    cm.style.color = "#EF4135";
+    cm.textContent = "Message non envoyé (" + err.message + "). Réessayez plus tard.";
+  }
+  b.disabled = false; b.textContent = "Envoyer le message";
+});
 </script>
 <script src="site.js"></script>
 </body>

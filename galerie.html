@@ -68,9 +68,8 @@ fetch(LIENS.scriptGalerie).then(r => r.json()).then(liste => {
     return;
   }
   piste.innerHTML = liste.map(p => `
-    <div class="diapo"><img loading="lazy" alt="${esc(p.titre)}"
-      src="https://drive.google.com/thumbnail?id=${encodeURIComponent(p.id)}&sz=w1600">
-      <div class="legende"><strong>${esc(p.titre)}</strong>${esc(p.date)}</div></div>`).join("");
+    <div class="diapo"><img loading="lazy" alt="Photo de Spirit Embassy France"
+      src="https://drive.google.com/thumbnail?id=${encodeURIComponent(p.id)}&sz=w1600"></div>`).join("");
   points.innerHTML = liste.map((_, j) => `<span data-j="${j}"></span>`).join("");
   aller(0); demarrer();
 }).catch(() => {

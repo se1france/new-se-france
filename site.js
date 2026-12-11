@@ -136,3 +136,11 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
+  // Mesure d'audience GoatCounter, sans cookie
+  if (!document.querySelector('script[data-goatcounter]')) {
+    var gc = document.createElement("script");
+    gc.async = true;
+    gc.src = "//gc.zgo.at/count.js";
+    gc.setAttribute("data-goatcounter", "https://se-france.goatcounter.com/count");
+    document.head.appendChild(gc);
+  }
